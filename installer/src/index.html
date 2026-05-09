@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>Frappe Local Installer</title>
+
+  <style>
+      body {
+          font-family: Arial, sans-serif;
+          background: #f4f6f8;
+          margin: 0;
+          padding: 0;
+      }
+
+      .container {
+          max-width: 900px;
+          margin: 40px auto;
+          background: white;
+          border-radius: 16px;
+          padding: 32px;
+          box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+      }
+
+      h1 {
+          margin-top: 0;
+          color: #1f2937;
+      }
+
+      .subtitle {
+          color: #6b7280;
+          margin-bottom: 30px;
+      }
+
+      .check {
+          display: flex;
+          justify-content: space-between;
+          padding: 16px;
+          border: 1px solid #e5e7eb;
+          border-radius: 12px;
+          margin-bottom: 12px;
+          background: #fafafa;
+      }
+
+      .ok {
+          color: #059669;
+          font-weight: bold;
+      }
+
+      .fail {
+          color: #dc2626;
+          font-weight: bold;
+      }
+
+      button {
+          background: #2563eb;
+          color: white;
+          border: none;
+          padding: 14px 22px;
+          border-radius: 10px;
+          font-size: 16px;
+          cursor: pointer;
+          margin-top: 20px;
+      }
+
+      button:disabled {
+          background: #9ca3af;
+          cursor: not-allowed;
+      }
+  </style>
+</head>
+
+<body>
+<div class="container">
+  <h1>Frappe Local Installer</h1>
+  <p class="subtitle">
+    Verificaremos si esta máquina tiene lo necesario para instalar el sistema local.
+  </p>
+
+  <div id="checks"></div>
+
+  <button onclick="checkRequirements()">Verificar requisitos</button>
+  <button id="nextBtn" disabled>Continuar</button>
+</div>
+
+<script>
+  const { ipcRenderer } = require("electron");
+
+  const labels = {
+    os: "Sistema operativo",
+    ram: "Memoria RAM mínima",
+    disk: "Espacio en disco",
+    docker: "Docker Desktop",
+    git: "Git",
+    node: "Node.js"
+  };
+
+  function renderChecks(results) {
+    const container = document.getElementById("checks");
+    container.innerHTML = "";
+
+    let allOk = true;
+
+    Object.keys(results).forEach((key) => {
+      const item = results[key];
+
+      if (!item.ok) {
+        allOk = false;
+      }
+
+      const div = document.createElement("div");
+      div.className = "check";
+
+      div.innerHTML = `
+          <div>
+            <strong>${labels[key]}</strong>
+            <br>
+            <small>${item.message}</small>
+          </div>
+          <div class="${item.ok ? "ok" : "fail"}">
+            ${item.ok ? "OK" : "FALTA"}
+          </div>
+        `;
+
+      container.appendChild(div);
+    });
+
+    document.getElementById("nextBtn").disabled = !allOk;
+  }
+
+  async function checkRequirements() {
+    const results = await ipcRenderer.invoke("check-requirements");
+    renderChecks(results);
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+# =========================
+# Node / Electron
+# =========================
+installer/node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Electron build output
+dist/
+build/
+out/
+release/
+
+# Electron Builder
+*.blockmap
+*.exe
+*.dmg
+*.AppImage
+*.snap
+*.deb
+
+# Logs
+logs/
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDEs
+.vscode/
+.idea/
+
+# Environment
+.env
+.env.local
+.env.production
+
+# =========================
+# Runtime / Docker
+# =========================
+
+# Docker volumes and generated runtime
+runtime/sites/
+runtime/logs/
+runtime/db/
+runtime/redis/
+runtime/volumes/
+
+# MariaDB data
+runtime/mysql/
+runtime/mariadb/
+
+# Redis data
+runtime/redis-data/
+
+# Bench cache
+runtime/.bench/
+runtime/assets/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Temporary files
+tmp/
+temp/
+
+# =========================
+# Frappe backups
+# =========================
+*.sql.gz
+*.tgz
+
+# =========================
+# macOS
+# =========================
+.AppleDouble
+.LSOverride
+
+# =========================
+# Windows
+# =========================
+Desktop.ini
+
+# =========================
+# Linux
+# =========================
+*~
+
+# =========================
+# Optional local installer cache
+# =========================
+installer-cache/
+downloads/

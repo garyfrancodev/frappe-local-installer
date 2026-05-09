@@ -1,0 +1,17 @@
+{
+  "name": "frappe-local-installer",
+  "version": "0.1.0",
+  "main": "src/main.js",
+  "scripts": {
+    "dev": "electron .",
+    "start": "electron .",
+    "dist": "electron-builder"
+  },
+  "devDependencies": {
+    "electron": "latest",
+    "electron-builder": "latest"
+  },
+  "dependencies": {
+    "systeminformation": "^5.31.6"
+  }
+}
